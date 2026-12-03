@@ -12,6 +12,11 @@ mkdirSync(outDir, { recursive: true });
 if (line.length < 1 || line.length > 200) {
   throw new Error("doomsday prediction line must be 1-200 characters");
 }
+// The gate counts the whole file, so the line itself must hold no newline:
+// a multi-line prediction would read as two entries, not one joke.
+if (line.includes("\n") || line.trim() !== line) {
+  throw new Error("doomsday prediction line must be a single line");
+}
 writeFileSync(outDir + "/entry.txt", line + "\n", "utf8");
 // Read the file back and verify the gate on the bytes actually written,
 // not just on the string in memory.
